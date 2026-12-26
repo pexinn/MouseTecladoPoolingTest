@@ -4,6 +4,8 @@
 
 Ferramenta leve e **100% em Python puro (zero dependências externas)** para medir o impacto real do **polling rate** do mouse e do teclado (`1000 Hz`, `2000 Hz`, `4000 Hz`, `8000 Hz`) no desempenho do Windows 10/11 — com **interface bilíngue (`PT-BR` / `English`)** e **recomendação automática** ao final dos testes.
 
+![Polling Rate Benchmark (PT-BR)](assets/screenshot-pt.png)
+
 ---
 
 ## Por que testar? (O stutter que ninguém desconfia)

@@ -4,6 +4,8 @@
 
 A lightweight, **zero-dependency pure Python** tool to measure the real-world impact of mouse and keyboard **polling rates** (`1000 Hz`, `2000 Hz`, `4000 Hz`, `8000 Hz`) on Windows 10/11 — featuring a **live bilingual UI (`PT-BR` / `English`)** and an **automatic recommendation engine**.
 
+![Polling Rate Benchmark (EN)](assets/screenshot-en.png)
+
 ---
 
 ## Why Test? (The Hidden Stutter)
