@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+polling_results*.json
+*.log
+.venv/
+venv/
