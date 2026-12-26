@@ -1,0 +1,58 @@
+name: Build Windows Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Python selftest
+        run: python polling_bench.py --selftest
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build standalone Windows executable
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if (-not $tag.StartsWith("v")) { $tag = "dev" }
+          $exeName = "PollingRateBenchmark-$tag-win64"
+          pyinstaller --onefile --windowed --clean --name $exeName polling_bench.py
+          "EXE_NAME=$exeName" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "TAG_NAME=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Verify compiled executable with selftest
+        run: |
+          $exePath = "dist\$env:EXE_NAME.exe"
+          Start-Process -FilePath $exePath -ArgumentList "--selftest", "--selftest-out", "exe_selftest.json" -Wait -NoNewWindow
+          Get-Content exe_selftest.json
+          $res = Get-Content exe_selftest.json -Raw | ConvertFrom-Json
+          if ($res.status -ne "SELFTEST_V3_OK") {
+            throw "Executable selftest failed!"
+          }
+
+      - name: Package Python zip
+        run: |
+          $zipName = "PollingRateBenchmark-$env:TAG_NAME-python.zip"
+          Compress-Archive -Path polling_bench.py, run.bat, README.md, README.en.md, LICENSE -DestinationPath "dist\$zipName" -Force
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: polling-rate-benchmark-windows
+          path: dist/*

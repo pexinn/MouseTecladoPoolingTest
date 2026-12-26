@@ -30,7 +30,12 @@ try:
 except ImportError:  # pragma: no cover
     winsound = None
 
-RESULTS_PATH = Path(__file__).resolve().parent / "polling_results.json"
+APP_DIR = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent
+)
+RESULTS_PATH = APP_DIR / "polling_results.json"
 
 PIX_KEY = "3182d0f3-1261-48ad-ad30-cddce89f49f7"
 PIX_BRCODE = (
@@ -1405,10 +1410,27 @@ def _make_mock_profile(
     }
 
 
-def run_selftest() -> int:
+def _write_selftest_output(out_path: str | None, status: str, diag: dict, error: str | None = None) -> None:
+    payload = {"status": status, **diag}
+    if error:
+        payload["error"] = error
+    text = json.dumps(payload, indent=2, ensure_ascii=False)
+    if out_path:
+        Path(out_path).write_text(text, encoding="utf-8")
+    stream = sys.stdout if status == "SELFTEST_V3_OK" else sys.stderr
+    if stream is not None:
+        stream.write(f"{status}{': ' + error if error else ''}\n{text}\n")
+        stream.flush()
+
+
+def run_selftest(out_path: str | None = None) -> int:
     import tkinter as tk
 
-    diag: dict = {"version": 3}
+    diag: dict = {
+        "version": 3,
+        "frozen": bool(getattr(sys, "frozen", False)),
+        "results_path": str(RESULTS_PATH),
+    }
     sys_info = detect_system_info()
     diag["system_info"] = sys_info
     assert sys_info["cpu_name"], "CPU name empty"
@@ -1516,12 +1538,10 @@ def run_selftest() -> int:
             "large_size": f"{qr_large.width()}x{qr_large.height()}",
         }
 
-        print("SELFTEST_V3_OK")
-        print(json.dumps(diag, indent=2, ensure_ascii=False))
+        _write_selftest_output(out_path, "SELFTEST_V3_OK", diag)
         return 0
     except Exception as exc:
-        print(f"SELFTEST_V3_FAIL: {exc}", file=sys.stderr)
-        print(json.dumps(diag, indent=2, ensure_ascii=False), file=sys.stderr)
+        _write_selftest_output(out_path, "SELFTEST_V3_FAIL", diag, error=str(exc))
         return 1
     finally:
         hook.uninstall()
@@ -2500,8 +2520,9 @@ class PollingBenchApp:
         save_results(self.results, self.sys_info, lang=self.lang)
         self.stop_event.set()
         self.hook.uninstall()
-        print("BENCHMARK_FINISHED")
-        print(RESULTS_PATH.read_text(encoding="utf-8"))
+        if sys.stdout is not None:
+            print("BENCHMARK_FINISHED")
+            print(RESULTS_PATH.read_text(encoding="utf-8"))
         self.root.destroy()
 
     def _on_close(self) -> None:
@@ -2513,7 +2534,12 @@ class PollingBenchApp:
 
 def main() -> int:
     if "--selftest" in sys.argv:
-        return run_selftest()
+        out_path = None
+        if "--selftest-out" in sys.argv:
+            idx = sys.argv.index("--selftest-out")
+            if idx + 1 < len(sys.argv):
+                out_path = sys.argv[idx + 1]
+        return run_selftest(out_path=out_path)
 
     import tkinter as tk
 

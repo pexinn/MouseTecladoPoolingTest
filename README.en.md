@@ -16,22 +16,23 @@ This tool lets you test and compare your own peripherals side by side in under a
 
 ## How to Download & Run (Step by Step)
 
-### Option 1 — Without Git (Easiest)
+### Option 1 — Ready-to-Run `.exe` (Easiest — No Python Required!)
 
-1. **Install Python 3.10+ (one-time setup):**
-   - Download from https://www.python.org/downloads/
-   - On the first installer screen, **check `"Add python.exe to PATH"`** (very important!).
-   - Finish the installation normally.
-2. **Download this project from GitHub:**
-   - Click the green **`<> Code`** button at the top of this page.
-   - Click **`Download ZIP`**.
-3. **Extract the ZIP file:**
-   - Right-click the downloaded `.zip` → **`Extract All...`** → **`Extract`**.
-4. **Run the app:**
-   - Open the extracted folder and **double-click `run.bat`**.
-   - Done! Zero `pip install` needed.
+1. Go to **[Releases](https://github.com/pexinn/MouseTecladoPoolingTest/releases/latest)**.
+2. Download **`PollingRateBenchmark-v1.0.0-win64.exe`**.
+3. **Double-click** to launch!
+   - *Note:* because it is not digitally signed with a paid certificate, Windows SmartScreen may show a blue warning. Click *More info* → *Run anyway* (source code is open, `SHA256` checksums are listed on the Release, and the build workflow is in `.github/workflows/build-release.yml`).
 
-### Option 2 — With Git (Terminal)
+### Option 2 — Python Version (Lightweight `.zip` with Assisted Installer)
+
+1. Download **`PollingRateBenchmark-v1.0.0-python.zip`** from **[Releases](https://github.com/pexinn/MouseTecladoPoolingTest/releases/latest)** (or click **`<> Code`** → **`Download ZIP`**).
+2. Extract the `.zip` (right-click → **`Extract All...`**).
+3. **Double-click `run.bat`**:
+   - If you **already have** Python 3.10+, it launches immediately.
+   - If you **don't have** Python, `run.bat` shows a guided menu: **`[1]` auto-install Python 3.12 via `winget`** or **`[2]` open `python.org/downloads`** (remember to check **`"Add python.exe to PATH"`**).
+   - Zero `pip install` needed!
+
+### Option 3 — With Git (Terminal)
 
 ```powershell
 git clone https://github.com/pexinn/MouseTecladoPoolingTest.git

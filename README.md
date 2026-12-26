@@ -16,22 +16,23 @@ Esta ferramenta ajuda a tirar a dúvida em menos de 1 minuto comparando os seus 
 
 ## Como baixar e usar (passo a passo)
 
-### Opção 1 — Sem Git (mais fácil)
+### Opção 1 — Executável pronto `.exe` (mais fácil — não precisa de Python!)
 
-1. **Instale o Python 3.10+ (apenas uma vez):**
-   - Baixe em https://www.python.org/downloads/
-   - Na primeira tela do instalador, **marque a opção `"Add python.exe to PATH"`** (muito importante!).
-   - Conclua a instalação normalmente.
-2. **Baixe este projeto no GitHub:**
-   - Clique no botão verde **`<> Code`** no topo desta página.
-   - Clique em **`Download ZIP`**.
-3. **Extraia a pasta:**
-   - Clique com o botão direito no arquivo `.zip` baixado → **`Extrair Tudo...`** → **`Extrair`**.
-4. **Execute o programa:**
-   - Abra a pasta extraída e dê **duplo clique em `run.bat`**.
-   - Pronto! Não precisa instalar nenhuma biblioteca (`pip install`).
+1. Acesse a página de **[Releases](https://github.com/pexinn/MouseTecladoPoolingTest/releases/latest)**.
+2. Baixe **`PollingRateBenchmark-v1.0.0-win64.exe`**.
+3. Dê **duplo clique** para abrir!
+   - *Obs.:* por não possuir certificado digital pago, o Windows SmartScreen pode exibir um aviso azul. Clique em *Mais informações* → *Executar assim mesmo* (o código é aberto, há um hash `SHA256` na Release e o workflow de build está em `.github/workflows/build-release.yml`).
 
-### Opção 2 — Com Git (terminal)
+### Opção 2 — Versão Python (`.zip` leve com instalador assistido)
+
+1. Baixe **`PollingRateBenchmark-v1.0.0-python.zip`** em **[Releases](https://github.com/pexinn/MouseTecladoPoolingTest/releases/latest)** (ou clique em **`<> Code`** → **`Download ZIP`**).
+2. Extraia o arquivo `.zip` (botão direito → **`Extrair Tudo...`**).
+3. Dê **duplo clique em `run.bat`**:
+   - Se você **já tem** Python 3.10+, o programa abre imediatamente.
+   - Se **não tem** Python, o próprio `run.bat` oferece um menu guiado: **`[1]` instalar Python 3.12 automaticamente via `winget`** ou **`[2]` abrir `python.org/downloads`** (lembre-se de marcar **`"Add python.exe to PATH"`**).
+   - Zero `pip install` necessário!
+
+### Opção 3 — Com Git (terminal)
 
 ```powershell
 git clone https://github.com/pexinn/MouseTecladoPoolingTest.git

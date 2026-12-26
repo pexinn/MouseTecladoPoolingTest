@@ -5,3 +5,6 @@ polling_results*.json
 *.log
 .venv/
 venv/
+build/
+dist/
+*.spec
